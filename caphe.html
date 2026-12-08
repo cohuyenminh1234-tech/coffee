@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rainy Beans & Paws | Cà Phê Ngày Mưa</title>
+  <link rel="stylesheet" href="caphe.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Hiệu ứng mưa rơi -->
+  <div class="rain-container" id="rain"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">🌧️ Rainy Beans & Paws 🐾</div>
+        <div class="tagline">Cà Phê Ngày Mưa & Tiếng Lách Tách Dịu Êm</div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Bộ điều khiển mức mưa -->
+        <div class="rain-control" title="Chọn cường độ mưa để quay video demo">
+          <span class="control-label">Mưa:</span>
+          <div class="rain-modes">
+            <button type="button" class="rain-btn active" data-rain="medium" onclick="setRainIntensity('medium')">🌧️ Vừa</button>
+            <button type="button" class="rain-btn" data-rain="light" onclick="setRainIntensity('light')">🌦️ Nhẹ</button>
+            <button type="button" class="rain-btn" data-rain="heavy" onclick="setRainIntensity('heavy')">☔ Rào</button>
+            <button type="button" class="rain-btn" data-rain="none" onclick="setRainIntensity('none')">⛅ Tạnh</button>
+          </div>
+        </div>
+
+        <!-- Trình phát nhạc Lo-Fi & Tiếng mưa -->
+        <div class="music-player">
+          <button id="musicBtn" class="btn-chill" onclick="handleMusicToggle()" title="Bật/Tắt nhạc Lo-Fi">
+            <span class="sound-wave" id="soundWave">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </span>
+            <span id="musicBtnText">🎵 Bật Nhạc Lo-Fi & Mưa</span>
+          </button>
+          <button id="nextTrackBtn" class="btn-next-track" onclick="switchNextTrack()" title="Đổi bài nhạc Lo-Fi tiếp theo">
+            ⏭️ <span class="track-tag" id="trackTag">Bài 1</span>
+          </button>
+          <!-- Audio player: sử dụng trực tiếp các file MP3 bạn vừa tải lên -->
+          <audio id="bgMusic" preload="auto">
+            <source id="audioSource" src="./rain-lofi.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Mascot -->
+  <section class="hero">
+    <div class="mascot-card">
+      <div class="avatar-wrap">
+        <span class="avatar">☕</span>
+        <span class="steam">💨</span>
+        <span class="paw">🐾</span>
+      </div>
+      <div class="mascot-content">
+        <div class="bubble">"Ngoài trời đang mưa rả rích, làm một tách Latte nóng thơm lừng cùng tớ nhé!"</div>
+        <div class="mascot-badge">✨ Nhóm 15 • Nguyễn Văn Sâm • Đồ án môn Xử lý ảnh • Demo 16:9</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Sản Phẩm (10 Món) -->
+  <main class="menu-container">
+    <div class="menu-header">
+      <h2>☕ Menu Ngày Mưa Ấm Áp</h2>
+      <p class="menu-sub">Thức uống đậm đà và bánh ngọt nướng nóng, sưởi ấm từng khoảnh khắc mưa lạnh</p>
+      
+      <!-- Bộ lọc danh mục nhanh -->
+      <div class="menu-filter">
+        <button class="filter-btn active" data-filter="all" onclick="filterMenu('all')">
+          <span>✨ Tất Cả</span> <span class="badge-count" id="countAll">10</span>
+        </button>
+        <button class="filter-btn" data-filter="drink" onclick="filterMenu('drink')">
+          <span>☕ Đồ Uống Ấm</span> <span class="badge-count" id="countDrink">6</span>
+        </button>
+        <button class="filter-btn" data-filter="cake" onclick="filterMenu('cake')">
+          <span>🥐 Bánh & Ngọt</span> <span class="badge-count" id="countCake">4</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid" id="menuGrid">
+      <!-- 1. Hazelnut Latte -->
+      <div class="card" data-category="drink">
+        <div class="card-badge">Best Seller</div>
+        <div class="card-img">☕</div>
+        <div class="card-info">
+          <h3>Hazelnut Latte Warm</h3>
+          <p>Hạt dẻ thơm lừng, bọt sữa sánh mịn sưởi ấm ngày mưa.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">55.000đ</span>
+          <button class="add-btn" onclick="addToCart(event, 'Hazelnut Latte Warm', 55000, '☕')">🛒 Mua</button>
+        </div>
+      </div>
+
+      <!-- 2. Hot Chocolate -->
+      <div class="card" data-category="drink">
+        <div class="card-badge">Signature</div>
+        <div class="card-img">🍫</div>
+        <div class="card-info">
+          <h3>Hot Chocolate Marshmallow</h3>
+          <p>Cacao nguyên chất đậm đà phủ kẹo dẻo mềm tan béo ngậy.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">50.000đ</span>
+          <button class="add-btn" onclick="addToCart(event, 'Hot Chocolate Marshmallow', 50000, '🍫')">🛒 Mua</button>
+        </div>
+      </div>
+
+      <!-- 3. Matcha Oat Milk -->
+      <div class="card" data-category="drink">
+        <div class="card-badge">Healthy</div>
+        <div class="card-img">🍵</div>
+        <div class="card-info">
+          <h3>Matcha Oat Milk Warm</h3>
+          <p>Matcha Uji thơm dịu kết hợp sữa yến mạch béo thanh thanh.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">60.000đ</span>
+          <button class="add-btn" onclick="addToCart(event, 'Matcha Oat Milk Warm', 60000, '🍵')">🛒 Mua</button>
+        </div>
+      </div>
+
+      <!-- 4. Brown Sugar Boba -->
+      <div class="card" data-category="drink">
+        <div class="card-badge">Yêu thích</div>
+        <div class="card-img">🥛</div>
+        <div class="card-info">
+          <h3>Brown Sugar Boba Fresh Milk</h3>
+          <p>Sữa tươi ấm hòa quyện trân châu đường đen dẻo dai ngọt lịm.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">52.000đ</span>
+          <button class="add-btn" onclick="addToCart(event, 'Brown Sugar Boba Fresh Milk', 52000, '🥛')">🛒 Mua</button>
+        </div>
+      </div>
+
+      <!-- 5. Earl Grey Milk Tea -->
+      <div class="card" data-category="drink">
+        <div class="card-badge">Thơm ngát</div>
+        <div class="card-img">🧋</div>
+        <div class="card-info">
+          <h3>Earl Grey Milk Tea Warm</h3>
+          <p>Trà sữa Bá Tước nóng hổi phảng phất hương cam Bergamot quý tộc.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">48.000đ</span>
+          <button class="add-btn" onclick="addToCart(event, 'Earl Grey Milk Tea Warm', 48000, '🧋')">🛒 Mua</button>
+        </div>
+      </div>
+
+      <!-- 6. Butter Croissant -->
+      <div class="card" data-category="cake">
+        <div class="card-badge">Nóng giòn</div>
+        <div class="card-img">🥐</div>
+        <div class="card-info">
+          <h3>Butter Croissant</h3>
+          <p>Bánh sừng bò nướng nóng giòn rụm ngập tràn bơ Pháp thơm nức.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">35.000đ</span>
+          <button class="add-btn" onclick="addToCart(event, 'Butter Croissant', 35000, '🥐')">🛒 Mua</button>
+        </div>
+      </div>
+
+      <!-- 7. Rainy Tiramisu -->
+      <div class="card" data-category="cake">
+        <div class="card-badge">Mềm mịn</div>
+        <div class="card-img">🍰</div>
+        <div class="card-info">
+          <h3>Rainy Tiramisu Slice</h3>
+          <p>Tiramisu truyền thống đượm vị espresso và cacao đắng ngọt nhẹ.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">45.000đ</span>
+          <button class="add-btn" onclick="addToCart(event, 'Rainy Tiramisu Slice', 45000, '🍰')">🛒 Mua</button>
+        </div>
+      </div>
+
+      <!-- 8. Choco Chip Cookie -->
+      <div class="card" data-category="cake">
+        <div class="card-badge">Mới nướng</div>
+        <div class="card-img">🍪</div>
+        <div class="card-info">
+          <h3>Choco Chip Cookie Warm</h3>
+          <p>Bánh quy chocolate nướng giòn tan với nhân socola chảy ấm lòng.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">25.000đ</span>
+          <button class="add-btn" onclick="addToCart(event, 'Choco Chip Cookie Warm', 25000, '🍪')">🛒 Mua</button>
+        </div>
+      </div>
+
+      <!-- 9. Cinnamon Apple Tea -->
+      <div class="card" data-category="drink">
+        <div class="card-badge">Ấm bụng</div>
+        <div class="card-img">🍎</div>
+        <div class="card-info">
+          <h3>Cinnamon Apple Tea</h3>
+          <p>Trà táo quế thơm ấm, vị ngọt dịu và vị quế ấm nồng xua tan mưa giá.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">48.000đ</span>
+          <button class="add-btn" onclick="addToCart(event, 'Cinnamon Apple Tea', 48000, '🍎')">🛒 Mua</button>
+        </div>
+      </div>
+
+      <!-- 10. Honey Butter Waffle -->
+      <div class="card" data-category="cake">
+        <div class="card-badge">Ngọt ngào</div>
+        <div class="card-img">🧇</div>
+        <div class="card-info">
+          <h3>Honey Butter Waffle</h3>
+          <p>Bánh Waffle nướng giòn rưới mật ong rừng nguyên chất & bơ mềm ngậy.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">42.000đ</span>
+          <button class="add-btn" onclick="addToCart(event, 'Honey Butter Waffle', 42000, '🧇')">🛒 Mua</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Giỏ Hàng Floating -->
+  <div class="cart-floating" id="cartFloating" onclick="openCartModal()" title="Bấm để xem chi tiết giỏ hàng">
+    <div class="cart-floating-icon">
+      🛒
+      <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+    <div class="cart-floating-info">
+      <span class="cart-label">Giỏ hàng: <strong id="cartCount">0</strong> món</span>
+      <span class="cart-total-preview" id="cartTotal">0đ</span>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL GIỎ HÀNG & THANH TOÁN -->
+  <div class="cart-modal-overlay" id="cartModal" onclick="handleOverlayClick(event)">
+    <div class="cart-modal" role="dialog" aria-modal="true">
+      <!-- MÀN HÌNH 1: CHI TIẾT GIỎ HÀNG -->
+      <div id="cartViewMain">
+        <div class="cart-header">
+          <div class="cart-header-title">
+            <h3>🛒 Giỏ Hàng Ngày Mưa</h3>
+            <span class="cart-header-sub" id="cartHeaderSub">0 món đang chờ pha chế</span>
+          </div>
+          <div class="cart-header-actions">
+            <button class="btn-clear-cart" onclick="clearCart(true)" title="Làm trống giỏ hàng">🗑️ Xóa hết</button>
+            <button class="close-btn" onclick="closeCartModal()" title="Đóng">✕</button>
+          </div>
+        </div>
+
+        <div class="cart-items-list" id="cartItemsList">
+          <!-- JS sẽ tự đổ món vào đây -->
+        </div>
+
+        <div class="cart-footer">
+          <div class="cart-total-block">
+            <span class="total-label">Tổng thanh toán:</span>
+            <span class="total-value" id="modalTotal">0đ</span>
+          </div>
+          <button class="checkout-btn" id="checkoutBtn" onclick="processCheckout()">
+            <span>Thanh toán ngay</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MÀN HÌNH 2: XÁC NHẬN ĐƠN HÀNG THÀNH CÔNG -->
+      <div id="cartViewSuccess" style="display: none;">
+        <div class="success-header">
+          <div class="success-icon">☕✨</div>
+          <h3>Đặt Đơn Thành Công!</h3>
+          <p class="success-desc">Barista Paws đã nhận đơn và bắt đầu pha chế món ấm cho bạn.</p>
+        </div>
+
+        <div class="order-receipt">
+          <div class="receipt-header">
+            <span>Mã đơn: <strong id="receiptOrderId">#RB-8924</strong></span>
+            <span class="receipt-status">● Đang pha chế</span>
+          </div>
+          <div class="receipt-items" id="receiptItems">
+            <!-- Danh sách món đã chốt -->
+          </div>
+          <div class="receipt-total-row">
+            <span>Tổng cộng:</span>
+            <strong id="receiptTotal">0đ</strong>
+          </div>
+          <div class="receipt-note">
+            🐾 <em>"Hãy ngồi ngắm mưa rơi, lắng nghe tiếng nhạc và thưởng thức đồ uống nhé!"</em>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <button class="btn-reset-order" onclick="resetOrderForDemo()">
+            🔄 Đặt Đơn Mới (Làm Mới Demo)
+          </button>
+          <button class="btn-close-success" onclick="closeCartModal()">
+            Đóng Cửa Sổ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nhỏ khi thêm món -->
+  <div class="toast-notification" id="toastNotification">
+    <span class="toast-icon">✨</span>
+    <span class="toast-message" id="toastMessage">Đã thêm món vào giỏ hàng!</span>
+  </div>
+
+  <!-- Footer Thông tin cửa hàng & Đồ án sinh viên -->
+  <footer class="footer-info">
+    <div class="footer-content">
+      <!-- Cột 1: Giới thiệu quán -->
+      <div class="footer-section">
+        <h4>🌧️ Rainy Beans & Paws</h4>
+        <p class="footer-desc">Trạm dừng chân cà phê ấm áp & không gian thư giãn ngày mưa. Đồng hành cùng tiếng mưa rơi và những chú mèo ngoan ngoãn.</p>
+        <div class="footer-tags">
+          <span class="tag">☕ Cà phê nguyên chất</span>
+          <span class="tag">🐾 Trạm yêu mèo</span>
+          <span class="tag">🎵 Lo-Fi 24/7</span>
+        </div>
+      </div>
+
+      <!-- Cột 2: Thông tin đồ án môn học -->
+      <div class="footer-section">
+        <h4>🎓 Đồ Án Môn Học</h4>
+        <p><strong>Môn:</strong> Công cụ xử lý ảnh</p>
+        <p><strong>Thực hiện:</strong> Nhóm 15 - Nguyễn Văn Sâm</p>
+        <p><strong>GV Hướng Dẫn:</strong> Thầy Đậu Ngọc Hiệp, Cô Đào Thị Minh Thanh</p>
+        <p><strong>Sản phẩm:</strong> Website tương tác & Poster / Video Demo 16:9</p>
+      </div>
+
+      <!-- Cột 3: Liên hệ & Giờ mở cửa -->
+      <div class="footer-section">
+        <h4>📍 Liên Hệ & Mở Cửa</h4>
+        <p><strong>Địa chỉ:</strong> 123 Phố Trú Mưa, đường CafeChill, Nghệ An</p>
+        <p><strong>Hotline:</strong> 0773312502</p>
+        <p><strong>Giờ phục vụ:</strong> 07:30 - 22:30 (Cả ngày mưa & bão)</p>
+        <div class="footer-social-links">
+          <a href="javascript:void(0)" class="social-btn">📘 Fanpage</a>
+          <a href="javascript:void(0)" class="social-btn">📷 Instagram</a>
+          <a href="javascript:void(0)" class="social-btn">🎵 Spotify Playlist</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Rainy Beans & Paws • Thiết kế tối ưu cho Poster & Video Demo</p>
+    </div>
+  </footer>
+
+  <script src="caphe.js"></script>
+</body>
+</html>
